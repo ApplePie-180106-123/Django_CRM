@@ -1,6 +1,11 @@
 from django.shortcuts import render, redirect
 from .models import Teacher
-
+# me 
+from rest_framework.viewsets import ModelViewSet
+from .serializers import TeacherSerializer
+class TeacherViewSet(ModelViewSet):
+    queryset = Teacher.objects.all()
+    serializer_class = TeacherSerializer
 # Create your views here.
 
 def teacher_list(request):
